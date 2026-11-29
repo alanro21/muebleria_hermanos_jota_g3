@@ -139,7 +139,8 @@ desplegado. La ruta de creación, por ejemplo, es `/admin/crear-producto`.
 -**Novedades:** en primer lugar implementamos el uso de React Router los cual nos facilita la navegacion entre rutas , pero tambien nos permite poder tener, gestionar administrar los accesos a algunas rutas protegidas.
  Otra novedad es la implementacion 
 
-
+## Otras
+ -**Novedades:**Agregamos variables de entorno en nuestra plataforma de servidor y hosting, lo cual es una importante medida de seguridad para no exponer datos de manera innecesaria.
 
 
 
