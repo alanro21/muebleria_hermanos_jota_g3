@@ -15,6 +15,10 @@
 ### Entrega 3:
 - **Sitio Web:** [Visitar Mueblería Hermanos Jota](https://muebleria-hermanos-jota-g3-ylpt.vercel.app/)
 - **API:** [Ver API](https://muebleria-hermanos-jota-g3.onrender.com/)
+### Entrega 4:
+- **Sitio Web:** [Visitar Mueblería Hermanos Jota](https://muebleria-hermanos-jota-g3-ylpt.vercel.app/)
+- **API:** [Ver API](https://muebleria-hermanos-jota-g3.onrender.com/)
+
 
 # Entrega 1
 
@@ -123,6 +127,22 @@ desplegado. La ruta de creación, por ejemplo, es `/admin/crear-producto`.
 - **Variables de entorno:** Se utilizan archivos .env para configurar la conexión a la base de datos y la comunicación entre frontend y backend, evitando exponer información sensible en el repositorio.
  
 - **Despliegue separado:** Se mantiene Vercel para el frontend y Render para el backend, configurando las variables de entorno correspondientes en cada plataforma.
+
+
+
+## Entrega 4
+## Backend
+- **Novedades:** Implementamos uso de JWT TOKEN para tener un sistema de autenticacion, ademas de crear una funcion para verificar el token en cada solicitud que hacemos, agregamos en nuestras funciones que realizan solicitudes a la API le agregamos el envio del JWT.
+ Además la implementacion de JWT TOKEN  nos permite poder ciertas rutas de nuestro sistema.
+
+## FrontEnd
+-**Novedades:** en primer lugar implementamos el uso de React Router los cual nos facilita la navegacion entre rutas , pero tambien nos permite poder tener, gestionar administrar los accesos a algunas rutas protegidas.
+ Otra novedad es la implementacion 
+
+
+
+
+
 
 ## Integrantes
 
