@@ -15,9 +15,10 @@
 ### Entrega 3:
 - **Sitio Web:** [Visitar Mueblería Hermanos Jota](https://muebleria-hermanos-jota-g3-ylpt.vercel.app/)
 - **API:** [Ver API](https://muebleria-hermanos-jota-g3.onrender.com/)
+
 ### Entrega 4:
-- **Sitio Web:** [Visitar Mueblería Hermanos Jota](https://muebleria-hermanos-jota-g3-ylpt.vercel.app/)
-- **API:** [Ver API](https://muebleria-hermanos-jota-g3.onrender.com/)
+- **Sitio Web:** [Visitar Mueblería Hermanos Jota](https://muebleriahermanosjotag3.vercel.app/)
+- **API:** [Ver API](https://muebleria-hermanos-jota-g3-2.onrender.com//)
 
 
 # Entrega 1
@@ -129,20 +130,25 @@ desplegado. La ruta de creación, por ejemplo, es `/admin/crear-producto`.
 - **Despliegue separado:** Se mantiene Vercel para el frontend y Render para el backend, configurando las variables de entorno correspondientes en cada plataforma.
 
 
-
 ## Entrega 4
 ## Backend
 - **Novedades:** Implementamos uso de JWT TOKEN para tener un sistema de autenticacion, ademas de crear una funcion para verificar el token en cada solicitud que hacemos, agregamos en nuestras funciones que realizan solicitudes a la API le agregamos el envio del JWT.
- Además la implementacion de JWT TOKEN  nos permite poder ciertas rutas de nuestro sistema.
+Además la implementacion de JWT TOKEN  nos permite poder ciertas rutas de nuestro sistema.
 
 ## FrontEnd
--**Novedades:** en primer lugar implementamos el uso de React Router los cual nos facilita la navegacion entre rutas , pero tambien nos permite poder tener, gestionar administrar los accesos a algunas rutas protegidas.
- Otra novedad es la implementacion 
+-**Novedades:** en primer lugar implementamos el uso de React Router los cual nos facilita la navegacion entre rutas, pero tambien nos permite poder tener, gestionar administrar los accesos a algunas rutas protegidas.
+Otra novedad es la implementacion 
+
+También incorporamos React Context API para gestionar el estado global de la aplicación:
+
+- AuthContext: administra el estado de autenticación y la sesión del usuario.
+
+- CartContext: permite gestionar el estado global del carrito de compras.
+
+Además, incorporamos mecanismos de protección de rutas para restringir el acceso a determinadas secciones a usuarios no autenticados.
 
 ## Otras
- -**Novedades:**Agregamos variables de entorno en nuestra plataforma de servidor y hosting, lo cual es una importante medida de seguridad para no exponer datos de manera innecesaria.
-
-
+ -**Novedades:** Agregamos variables de entorno en nuestra plataforma de servidor y hosting, lo cual es una importante medida de seguridad para no exponer datos de manera innecesaria.
 
 
 ## Integrantes
