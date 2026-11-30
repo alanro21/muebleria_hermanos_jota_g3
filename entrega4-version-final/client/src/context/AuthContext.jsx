@@ -32,6 +32,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem('jota-token', nuevoToken)
       localStorage.setItem('jota-user', JSON.stringify(nuevoUsuario))
     } catch {
+      // Continuar con la sesión en memoria si el almacenamiento no está disponible.
     }
   }
 
@@ -83,6 +84,7 @@ export function AuthProvider({ children }) {
       localStorage.removeItem('jota-token')
       localStorage.removeItem('jota-user')
     } catch {
+      // Continuar con el cierre de sesión en memoria si el almacenamiento no está disponible.
     }
   }
 
@@ -99,6 +101,7 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
   if (!context) {

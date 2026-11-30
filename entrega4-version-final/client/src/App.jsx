@@ -18,7 +18,8 @@ import Register from './components/Register'
 import Profile from './components/Profile'
 import MyOrders from './components/MyOrders'
 import { AuthProvider } from './context/AuthContext'
-import { CartProvider, useCart } from './context/CartContext'
+import { CartProvider } from './context/CartContext'
+import { useCart } from './context/useCart'
 import { PRODUCTS_API_URL } from './utils/api'
 import {
   BrowserRouter,

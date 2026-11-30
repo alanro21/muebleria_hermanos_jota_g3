@@ -4,19 +4,19 @@ const usuarioSchem = new mongoose.Schema({
     
   nombre: {
     type: String,
-    requierd: true,
+    required: true,
     trim: true
   },
   email: {
     type: String,
-    requierd: true,
+    required: true,
     unique: true,
     lowercase: true,
     trim: true
   },
   password: {
     type: String,
-    requierd: true,
+    required: true,
   }
  }, {
     timestamps: true

@@ -3,6 +3,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const loggerMiddleware = require('./middleware/logger');
+const Usuario = require('./models/Usuario');
 const { router: productosRouter } = require('./routes/productos');
 const { router: authRouter } = require('./routes/auth')
 const { router: pruebaAuthRouter } = require('./routes/pruebaAuth');
@@ -28,10 +29,13 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada' });
 });
 
+let databaseReady = Promise.resolve();
 if (process.env.MONGO_URI) {
-  mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log('¡Conexión exitosa!'))
-    .catch((error) => console.error('Error al conectar:', error));
+  databaseReady = mongoose.connect(process.env.MONGO_URI)
+    .then(async () => {
+      await Usuario.createIndexes();
+      console.log('¡Conexión exitosa e índices de usuarios listos!');
+    });
 } else {
   console.error('Sin MONGO_URI: las rutas de productos devolverán HTTP 503.');
 }
@@ -39,8 +43,19 @@ if (process.env.MONGO_URI) {
 const PORT = process.env.PORT || 3000;
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Servidor corriendo en el puerto ${PORT}`);
+  databaseReady
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Servidor corriendo en el puerto ${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error('Error al conectar o preparar índices:', error);
+      process.exitCode = 1;
+    });
+} else {
+  databaseReady.catch((error) => {
+    console.error('Error al conectar o preparar índices:', error);
   });
 }
 

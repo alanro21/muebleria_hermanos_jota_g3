@@ -9,7 +9,8 @@ const router = express.Router();
 
 router.post('/', verificarToken, async (req, res) => {
   try {
-    const { productos } = req.body;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { productos } = body;
 
     if (!productos || !Array.isArray(productos) || productos.length === 0) {
       return res.status(400).json({
@@ -21,6 +22,12 @@ router.post('/', verificarToken, async (req, res) => {
     const productosPedido = [];
 
     for (const item of productos) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        return res.status(400).json({
+          error: 'Cada producto del pedido debe ser un objeto válido'
+        });
+      }
+
       const { producto, cantidad } = item;
 
       if (!mongoose.Types.ObjectId.isValid(producto)) {

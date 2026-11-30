@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getProductImage } from '../utils/productImages'
 import { formatPrice } from '../utils/cart'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 import { useAuth } from '../context/AuthContext'
 import './Cart.css'
 

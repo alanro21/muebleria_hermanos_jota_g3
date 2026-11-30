@@ -1,9 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { addToCart, changeQuantity, cartTotals, readCart } from '../utils/cart'
 import { ORDERS_API_URL } from '../utils/api'
 import { useAuth } from './AuthContext'
-
-const CartContext = createContext(null)
+import { CartContext } from './cartContextValue'
 
 export function CartProvider({ children }) {
   const [carrito, setCarrito] = useState(readCart)
@@ -16,7 +15,7 @@ export function CartProvider({ children }) {
     try {
       localStorage.setItem('jota-carrito', JSON.stringify(carrito))
     } catch {
-
+      // El carrito no se puede guardar si localStorage no está disponible.
     }
   }, [carrito])
 
@@ -92,12 +91,4 @@ export function CartProvider({ children }) {
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
-}
-
-export function useCart() {
-  const context = useContext(CartContext)
-  if (!context) {
-    throw new Error('useCart debe usarse dentro de un CartProvider')
-  }
-  return context
 }

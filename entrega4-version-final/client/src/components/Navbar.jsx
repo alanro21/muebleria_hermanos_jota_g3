@@ -3,7 +3,7 @@ import logo from '../assets/logo.svg'
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 
 export default function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false)
